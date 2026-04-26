@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For the Most Beautiful Girl ❤️</title>
+    <style>
+        :root {
+            --love-color: #ff2d55;
+            --bg-color: #121212;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-color);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            color: white;
+            touch-action: none; /* Screen scroll block taaki touch sahi chale */
+        }
+
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #3a1c21 0%, #121212 100%);
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle var(--d) linear infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 20px;
+            border-radius: 40px;
+            text-align: center;
+            width: 85%;
+            max-width: 380px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .photo-frame {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            border: 2px solid var(--love-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            background: rgba(255, 45, 85, 0.1);
+            box-shadow: 0 0 20px var(--love-color);
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            min-height: 80px;
+            line-height: 1.5;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 140px;
+        }
+
+        button {
+            padding: 14px 35px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            -webkit-tap-highlight-color: transparent;
+            pointer-events: auto !important; /* Force clicks to work */
+        }
+
+        #yesBtn {
+            background: var(--love-color);
+            color: white;
+            box-shadow: 0 8px 15px rgba(255, 45, 85, 0.3);
+            z-index: 50;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #noBtn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            z-index: 100;
+            transition: none !important; /* Instant jump to avoid stretch */
+        }
+
+        #victory-scene {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer" id="starField"></div>
+
+    <div class="glass-card">
+        <div class="photo-frame" id="visualEmoji">💍</div>
+        <h1 id="status">From the moment I saw you... <br> I knew you were the one. <br> <b>I Love You.</b></h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn">Yes, Always</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="victory-scene">
+        <div style="font-size: 100px; filter: drop-shadow(0 0 15px #ff2d55);">💖</div>
+        <h1 style="font-size: 32px; color: #ff2d55; margin-bottom: 10px;">MY QUEEN! 👑</h1>
+        <p style="font-size: 16px; font-weight: 300;">Luckiest person on Earth.</p>
+        <button id="restartBtn" style="margin-top: 30px; background: white; color: black;">Start Our Story ✨</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const status = document.getElementById('status');
+        const starField = document.getElementById('starField');
+        const visualEmoji = document.getElementById('visualEmoji');
+        const victory = document.getElementById('victory-scene');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // Stars
+        for(let i=0; i<50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            const size = Math.random() * 2 + 1 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.setProperty('--d', (Math.random() * 3 + 2) + 's');
+            starField.appendChild(star);
+        }
+
+        const lines = ["Are you sure? 🥺", "Think of our memories! 📸", "Maan jao na please? 😘", "One 'Yes' changes everything ✨", "Last attempt... 💍"];
+        const moodEmojis = ["🥀", "🎬", "💌", "🦋", "✨", "🔥"];
+        let count = 0;
+
+        function dodge(e) {
+            if (e) e.preventDefault(); // Stop default browser action
+            
+            status.innerHTML = lines[count % lines.length];
+            visualEmoji.innerText = moodEmojis[count % moodEmojis.length];
+
+            // No Button Jump
+            const pad = 80;
+            const x = Math.max(20, Math.random() * (window.innerWidth - noBtn.offsetWidth - 40));
+            const y = Math.max(20, Math.random() * (window.innerHeight - noBtn.offsetHeight - 40));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Yes Button Scale (Limit 1.5x)
+            if(count < 5) {
+                let s = 1 + (count * 0.1); 
+                yesBtn.style.transform = `scale(${s})`;
+            } else {
+                yesBtn.style.transform = `scale(1.5)`; 
+            }
+            count++;
+        }
+
+        // NO BUTTON: Work on both touch and mouse
+        noBtn.addEventListener('touchstart', dodge, {passive: false});
+        noBtn.addEventListener('mouseover', dodge);
+
+        // YES BUTTON: Work on click and touch
+        function showVictory() {
+            victory.style.display = 'flex';
+            confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 } });
+        }
+        
+        yesBtn.addEventListener('click', showVictory);
+        yesBtn.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            showVictory();
+        });
+
+        restartBtn.addEventListener('click', () => location.reload());
+    </script>
+</body>
+</html>
